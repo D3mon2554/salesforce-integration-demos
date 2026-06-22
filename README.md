@@ -1,34 +1,193 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Salesforce Integration Demos
 
-## Getting Started
+This repository contains two working Salesforce integration demos built with **Next.js**, **React**, **Salesforce REST API**, **Salesforce Flow**, **Google Workspace Admin SDK**, and the **Gmail API**.
 
-First, run the development server:
+The purpose of this project is to demonstrate practical Salesforce development and integration skills through real business use cases.
+
+---
+
+## Demo 1: Salesforce Lead Intake & Automation
+
+This demo shows how a custom website form can create a Lead directly in Salesforce and trigger automated CRM actions.
+
+### How it works
+
+1. A user submits a lead form on the website.
+2. The form submits to a secure Next.js API route.
+3. The API authenticates with Salesforce using OAuth Client Credentials Flow.
+4. A new Lead is created in Salesforce.
+5. Salesforce Flow detects the new Lead.
+6. The Lead is assigned to a Website Lead Intake Queue.
+7. Salesforce sends an email notification.
+8. A follow-up Task is created on the Lead record.
+
+### Key features
+
+* Custom website lead form
+* Server-side Salesforce API integration
+* Salesforce Lead creation
+* Salesforce Flow automation
+* Queue assignment
+* Email notification
+* Task creation
+* Duplicate rule awareness
+* Secure environment variable handling
+
+---
+
+## Demo 2: Salesforce + Google Workspace Signature Automation
+
+This demo shows how employee data stored in Salesforce can be used to generate and update Gmail email signatures in Google Workspace.
+
+### How it works
+
+1. The application queries active Salesforce users using SOQL.
+2. Salesforce users are displayed as employee cards.
+3. A signature template can be selected for each employee.
+4. The email signature can be previewed before updating.
+5. The app matches the Salesforce user email with the same user in Google Workspace.
+6. The Gmail API updates the matching user's email signature.
+7. The updated signature can be verified in Gmail by opening a new compose window.
+
+### Key features
+
+* Salesforce User data retrieval
+* SOQL query integration
+* Employee card dashboard
+* Signature template selection
+* HTML email signature preview
+* Google Workspace user lookup
+* Gmail signature update
+* Service account domain-wide delegation
+* Server-side API routes
+* Secure credential handling
+
+---
+
+## Technologies Used
+
+* Next.js
+* React
+* JavaScript
+* Salesforce REST API
+* SOQL
+* Salesforce Flow Builder
+* OAuth Client Credentials Flow
+* Google Workspace Admin SDK
+* Gmail API
+* Google Service Account
+* Domain-Wide Delegation
+* GitHub
+* Vercel-ready project structure
+
+---
+
+## Project Structure
+
+```txt
+pages/
+  api/
+    salesforce-lead.js
+    salesforce-users.js
+    update-gmail-signature.js
+    test-google-user.js
+    test-update-signature.js
+  index.js
+
+lib/
+  salesforceAuth.js
+  googleWorkspaceAuth.js
+  signatureTemplates.js
+
+public/
+  videos/
+  img/
+```
+
+---
+
+## Environment Variables
+
+This project requires Salesforce and Google Workspace credentials. These are not included in the repository.
+
+Create a `.env.local` file using the structure below:
+
+```env
+SALESFORCE_LOGIN_URL=https://your-domain.my.salesforce.com
+SALESFORCE_API_VERSION=v67.0
+SALESFORCE_CLIENT_ID=replace_me
+SALESFORCE_CLIENT_SECRET=replace_me
+
+GOOGLE_WORKSPACE_ADMIN_EMAIL=admin@example.com
+GOOGLE_CLIENT_EMAIL=service-account@example.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nreplace_me\n-----END PRIVATE KEY-----\n"
+```
+
+A safe `.env.example` file can be included with placeholder values only.
+
+---
+
+## Security Notes
+
+Sensitive credentials are handled through server-side environment variables only.
+
+The following files and values must never be committed:
+
+* `.env`
+* `.env.local`
+* Salesforce Client Secret
+* Google private key
+* Google service account JSON key
+* AWS keys
+* OAuth client secrets
+* Access tokens
+* Refresh tokens
+* `node_modules`
+* `.next`
+
+The browser never receives Salesforce or Google credentials. All Salesforce and Google Workspace communication happens through secure Next.js API routes.
+
+---
+
+## Running the Project Locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the project:
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```txt
+http://localhost:3000
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Demo Summary
 
-## Learn More
+### Demo 1 proves:
 
-To learn more about Next.js, take a look at the following resources:
+Website to Salesforce automation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Demo 2 proves:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Salesforce to Google Workspace automation.
 
-## Deploy on Vercel
+Together, the demos show how Salesforce can be integrated with custom websites, external APIs, Google Workspace, and real business automation workflows.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Author
+
+**Jonathan Zietsman**
+Salesforce Developer | Salesforce Integrations | Web Developer
+Email: [jonathan@sandboxlogic.com](mailto:jonathan@sandboxlogic.com)
+
