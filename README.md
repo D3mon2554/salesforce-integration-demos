@@ -110,7 +110,7 @@ public/
 
 This project requires Salesforce and Google Workspace credentials. These are not included in the repository.
 
-Create a `.env.local` file using the structure below:
+Create a `.env` file using the structure below:
 
 ```env
 SALESFORCE_LOGIN_URL=https://your-domain.my.salesforce.com
@@ -123,8 +123,6 @@ GOOGLE_CLIENT_EMAIL=service-account@example.iam.gserviceaccount.com
 GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nreplace_me\n-----END PRIVATE KEY-----\n"
 ```
 
-A safe `.env.example` file can be included with placeholder values only.
-
 ---
 
 ## Security Notes
@@ -134,7 +132,6 @@ Sensitive credentials are handled through server-side environment variables only
 The following files and values must never be committed:
 
 * `.env`
-* `.env.local`
 * Salesforce Client Secret
 * Google private key
 * Google service account JSON key
