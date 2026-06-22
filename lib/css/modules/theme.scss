@@ -1,0 +1,77 @@
+@use "sass:math";
+
+$default_theme: "light";
+@mixin colorVariables($color_scheme: $default_theme) {
+  @if $color_scheme == "light" {
+    --color-primary: #1e2a38;
+    --color-secondary: #06cec7;
+    --color-tertiary: #00a1a3;
+    --color-default: #2d2d2d;
+    --color-shadow: #5a6a85;
+    --color-border: #00c2a8;
+    --color-theme: #ffffff;
+    --color-theme-inverse: #121315;
+    --color-font-secondary: #ffffff;
+    --page-background-color: #fff;
+  }
+}
+
+@mixin inputVariables($color_scheme: $default_theme) {
+  --input-background-color: #ffffff;
+  --input-color: #7e7f7f;
+  --input-border: 1px solid #bbbbbb;
+  --color-input-error: #ff0039;
+  --input-border-radius: 1rem;
+  --input-placeholder-color: #bbbbbb;
+  --input-height: calc(var(--font-size-base) * 3);
+  --input-active-border: 1px solid #7e7f7f;
+  --search-background-color: #f5f5f5;
+  --search-border-radius: 3rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+:root {
+  @include colorVariables();
+  @include inputVariables();
+}
+
+html,
+body {
+  background-color: var(--page-background-color);
+  color: var(--color-default);
+  height: 100%;
+  transition: background-color 0.1s linear;
+  width: 100%;
+}
+
+.color {
+  &-default {
+    color: var(--color-default);
+  }
+  &-primary {
+    color: var(--color-primary);
+  }
+  &-white {
+    color: var(--color-theme);
+  }
+  &-lightGreen {
+    color: var(--color-secondary);
+  }
+  &-lightTeal{
+    color: var(--color-tertiary);
+  }
+}
+
+.shadow-soft {
+  box-shadow: 0 4px 6px rgba(90, 106, 133, 0.15); // based on your shadow color
+}
+
+.border-accent {
+  border-color: var(--color-border);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}

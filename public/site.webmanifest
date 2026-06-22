@@ -1,0 +1,22 @@
+{
+    "name": "SandBox Logic",
+    "short_name": "SBL",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F3F6F9",
+    "theme_color": "#00C2A8",
+    "orientation": "portrait",
+    "description": "Custom web and software solutions by SandBox Logic — Complexity Simplified.",
+    "icons": [
+        {
+            "src": "/img/logo/icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/img/logo/icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

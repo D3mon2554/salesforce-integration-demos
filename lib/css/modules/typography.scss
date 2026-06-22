@@ -1,0 +1,112 @@
+@use "sass:math";
+@import "./fonts.scss";
+
+@function pem($pixels) {
+  @return math.round(math.div($pixels, 10) * 1000) / 1000 + rem;
+}
+
+$font_families: (
+  lato: "Lato",
+  montserrat: "Montserrat",
+);
+
+$base_font_size: 20;
+
+html {
+  font-size: 62.5%;
+  font-family: map-get($font_families, lato);
+}
+
+$font_sizes: (
+  x-small: pem(10),
+  small: pem(14),
+  regular: pem(16),
+  base: pem($base_font_size), // now 20px
+  medium: pem(26),
+  large: pem(30),
+  x-large: pem(35),
+  xx-large: pem(55),
+);
+
+$font_weights: (
+  thin: 100,
+  light: 300,
+  regular: 400,
+  medium: 500,
+  bold: 700,
+  black: 900,
+);
+
+$heading_sizes: (
+  h1: pem(45), // banner + section heading
+  h2: pem(38), // section headings
+  h3: pem(30), 
+  h4: pem(26), // sub-heading
+  h5: pem(22),
+  h6: pem(20),
+);
+
+:root {
+  @each $key, $val in $font_sizes {
+    --font-size-#{$key}: #{$val};
+  }
+  @each $key, $val in $font_weights {
+    --font-weight-#{$key}: #{$val};
+  }
+}
+
+body {
+  font-size: var(--font-size-base);
+}
+
+.font-family {
+  @each $key, $val in $font_families {
+    &-#{$key} {
+      font-family: #{$val};
+    }
+  }
+}
+
+.font-size {
+  @each $key, $val in $font_sizes {
+    &-#{$key} {
+      font-size: var(--font-size-#{$key});
+    }
+  }
+}
+
+.font-weight {
+  @each $key, $val in $font_weights {
+    &-#{$key} {
+      font-weight: var(--font-weight-#{$key});
+    }
+  }
+}
+
+.text-transform {
+  &-upper { text-transform: uppercase; }
+  &-lower { text-transform: lowercase; }
+  &-capitalize { text-transform: capitalize; }
+}
+
+.text-align {
+  &-center { text-align: center; }
+  &-left { text-align: left; }
+  &-justify { text-align: justify; }
+  &-right { text-align: right; }
+}
+
+@each $key, $val in $heading_sizes {
+  #{$key},
+  .#{$key} {
+    font-size: #{$val};
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2; // Adjusted for readability
+    margin: 0 0 0.5em;
+  }
+}
+
+.underline {
+  text-decoration: underline;
+  font-weight: bold;
+}

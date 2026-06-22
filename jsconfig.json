@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "@modules": ["lib/modules"],
+            "@modules/*": ["lib/modules/*"],
+            "@ui": ["lib/ui"],
+            "@ui/*": ["lib/ui/*"],
+            "@lib": ["lib"],
+            "@lib/*": ["lib/*"],
+            "@img":["public/img"],
+            "@img/*":["public/img/*"]
+        }
+    }
+}
